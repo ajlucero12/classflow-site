@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email confirmed - Class Flow</title>
+<style>
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#FBF8F3;color:#1D2142;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+  .card{background:#fff;border:1px solid #E8E3DA;border-radius:16px;max-width:420px;width:100%;padding:32px 24px;text-align:center}
+  h1{margin:0 0 8px;font-size:26px}
+  h1 span{color:#FF6B5B}
+  .check{width:56px;height:56px;border-radius:50%;background:#FF6B5B;color:#fff;font-size:32px;line-height:56px;margin:0 auto 16px}
+  p{color:#6B6F8A;line-height:1.5;margin:8px 0}
+  a.btn{display:inline-block;margin-top:16px;background:#FF6B5B;color:#fff;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:12px}
+  .small{font-size:13px;margin-top:20px}
+  .small a{color:#FF6B5B}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="ok">
+    <div class="check">&#10003;</div>
+    <h1>Email <span>confirmed</span></h1>
+    <p>Your Class Flow account is ready.</p>
+    <p id="hint">Opening the app&hellip;</p>
+    <a id="open" class="btn" href="classflow://auth-callback">Open Class Flow</a>
+    <p class="small">If the app doesn't open, go back to Class Flow on your phone and log in with your email and password.</p>
+  </div>
+  <div id="err" class="hidden">
+    <h1>Link <span>expired</span></h1>
+    <p>This confirmation link is no longer valid. Open Class Flow and try logging in. If that doesn't work, sign up again to get a new link.</p>
+  </div>
+  <p class="small"><a href="index.html">Class Flow</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a></p>
+</div>
+<script>
+(function () {
+  var extra = window.location.search + window.location.hash;
+  var failed = /error=|error_code=|error_description=/.test(extra);
+  if (failed) {
+    document.getElementById('ok').className = 'hidden';
+    document.getElementById('err').className = '';
+    return;
+  }
+  var target = 'classflow://auth-callback' + extra;
+  document.getElementById('open').setAttribute('href', target);
+  if (/access_token=|code=/.test(extra)) {
+    setTimeout(function () { window.location.href = target; }, 400);
+  } else {
+    document.getElementById('hint').textContent = '';
+  }
+})();
+</script>
+</body>
+</html>
